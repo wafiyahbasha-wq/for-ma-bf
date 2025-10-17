@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💖 A Little Question 💖</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd1dc, #ffe4e1);
+      text-align: center;
+      overflow: hidden;
+      color: #333;
+      position: relative;
+    }
+
+    /* Floating hearts animation */
+    .heart {
+      position: absolute;
+      color: #ff69b4;
+      font-size: 2rem;
+      animation: float 5s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    #message, #question, #buttons, #response {
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .typewriter {
+      display: inline-block;
+      border-right: 3px solid #ff69b4;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: typing 3s steps(30), blink 0.7s step-end infinite alternate;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    button {
+      margin: 15px;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn {
+      background-color: #ff69b4;
+      color: white;
+    }
+
+    #absolutelyBtn {
+      background-color: #ff8c94;
+      color: white;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #heart {
+      font-size: 4rem;
+      animation: beat 1s infinite;
+      color: #ff69b4;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts -->
+  <script>
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      heart.style.fontSize = (1 + Math.random() * 2) + 'rem';
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <div id="message">
+    <h1 class="typewriter">Hi baby... 💕</h1>
+  </div>
+  <div id="question">
+    <h2>I’ve been thinking...</h2>
+  </div>
+  <div id="buttons">
+    <h2>Will you go out on a date with me on <strong>3rd November</strong><br>
+    for some delicious food and painting in the park? 🎨🍝💖</h2>
+    <button id="yesBtn">Yes 😍</button>
+    <button id="absolutelyBtn">Absolutely yes 💖</button>
+  </div>
+  <div id="response">
+    <div id="heart">💗</div>
+    <h2>Yay! Can’t wait for our date! ❤️</h2>
+    <p>It’s going to be amazing — just like you 😉</p>
+  </div>
+
+  <script>
+    const message = document.getElementById('message');
+    const question = document.getElementById('question');
+    const buttons = document.getElementById('buttons');
+    const response = document.getElementById('response');
+
+    const yesBtn = document.getElementById('yesBtn');
+    const absolutelyBtn = document.getElementById('absolutelyBtn');
+
+    // Animation timing
+    setTimeout(() => { message.style.opacity = 1; }, 500);
+    setTimeout(() => { question.style.opacity = 1; }, 3500);
+    setTimeout(() => { buttons.style.opacity = 1; }, 6000);
+
+    function showResponse() {
+      buttons.style.display = 'none';
+      response.style.opacity = 1;
+    }
+
+    yesBtn.addEventListener('click', showResponse);
+    absolutelyBtn.addEventListener('click', showResponse);
+  </script>
+</body>
+</html>
